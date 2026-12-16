@@ -1,0 +1,12 @@
+services:
+  pegasus-eye:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_GEMINI_API_KEY=${GOOGLE_GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - HUGGINGFACE_API_KEY=${HUGGINGFACE_API_KEY}
+    volumes:
+      - ./assets:/app/assets:ro
+    restart: unless-stopped
